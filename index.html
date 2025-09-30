@@ -1,0 +1,52 @@
+<html>
+	<head>
+		</br></br></br>
+		<title> Rock Paper Scissor App</title>
+		<style>
+			*{font-size:40px;text-align:center;}
+			body{background-color: #0F172A;coloR:#F97316;}
+			.btn{background-color:lilac;width:20%;border-radius:30px;text:#E2E8F0;color:black;}
+			h2{color:#FFFFFF;}
+		</style>
+		
+	</head>
+	<body>
+		<h1>Rock Paper Scissor</h1>
+		<form onsubmit="winner()">
+			<input type="submit"	name="Rock"	value="Rock"	class="btn"/>
+			<input type="submit"	name="Paper"	value="Paper"	class="btn"/>
+			<input type="submit"	name="Scissors"	value="Scissors"	class="btn"/>
+		</form>
+			<h2 id="msg"></h2>
+		<script>
+			function winner()
+			{
+				event.preventDefault();
+				let msg=document.getElementById("msg");
+				let user=event.submitter.value;
+	
+	let choices=["Rock","Paper","Scissors"];
+	let computer = choices[Math.floor(Math.random()*choices.length)];
+
+	if(user=="Rock" && computer=="Rock")
+		msg.innerHTML="Users choice: "+user +"</br>Computer's Choice: "+computer+"</br> Its a tie ";
+	else if(user=="Paper" && computer=="Paper")
+		msg.innerHTML="Users choice:  "+user +"</br>Computer's Choice:  "+ computer +"</br> Its a tie ";
+	else if(user=="Scissors" && computer=="Scissors")
+		msg.innerHTML="Users choice: "+ user + "</br>Computer's Choice:  "+ computer +"</br> Its a tie ";
+	else if(user=="Rock" && computer=="Paper")
+		msg.innerHTML="Users choice: "+ user+ "</br>Computer's Choice:  "+ computer +"</br> User Wins ";
+	else if(user=="Scissors" && computer=="Paper")
+		msg.innerHTML="Users choice:  "+ user + "</br>Computer's Choice:  "+ computer +"</br> User Wins ";
+	else if(user=="Rock" && computer=="Scissors")
+		msg.innerHTML="Users choice:  "+ user + "</br>Computer's Choice:  "+ computer +"</br> User Wins ";
+	else if(user=="Paper" && computer=="Rock")
+		msg.innerHTML="Users choice: "+ user +"</br>Computer's Choice:  "+ computer +"</br> Computer Wins ";
+	else if(user=="Paper" && computer=="Scissors")
+		msg.innerHTML="Users choice: " +user +"</br>Computer's Choice:  "+ computer +"</br> Computer Wins ";
+	else if(user=="Scissors" && computer=="Rock")
+		msg.innerHTML="Users choice: "+ user +"</br>Computer's Choice:  "+ computer +"</br> Computer Wins ";
+			}
+		</script>
+	</body>
+</html>
